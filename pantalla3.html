@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulso Comercial - Familiaridad y Tecnología</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Barra superior con logotipo y navegación entre los 3 segmentos/pantallas -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M10 22 Q16 10 22 20 T32 16" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M10 18 Q18 28 24 16 T32 24" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="brand-name">Pulso Comercial</span>
+      </div>
+
+      <nav class="segment-nav" aria-label="Navegación de segmentos">
+        <a href="index.html" class="segment-tab">
+          <span class="tab-box"></span>
+          <span>Gestión Comercial</span>
+        </a>
+        <a href="pantalla2.html" class="segment-tab">
+          <span class="tab-box"></span>
+          <span>Distintos Rubros</span>
+        </a>
+        <a href="pantalla3.html" class="segment-tab active" aria-current="page">
+          <span class="tab-box"></span>
+          <span>Familiaridad</span>
+        </a>
+      </nav>
+    </header>
+
+    <div class="workspace">
+      <!-- Menú lateral izquierdo idéntico al boceto -->
+      <aside class="sidebar" aria-label="Menú principal">
+        <ul class="sidebar-list">
+          <li><a href="index.html" class="sidebar-link">Inicio</a></li>
+          <li><a href="index.html#historial" class="sidebar-link">Historial</a></li>
+          <li><a href="index.html#cotizacion" class="sidebar-link">Cotización</a></li>
+          <li><a href="pantalla2.html" class="sidebar-link">Pendientes</a></li>
+          <li><a href="index.html#comparacion" class="sidebar-link">Comparación</a></li>
+          <li><a href="#nube" class="sidebar-link">Nube</a></li>
+          <li><a href="#notificacion" class="sidebar-link">Notificación</a></li>
+          <li><a href="#ia-filtro" class="sidebar-link active">IA</a></li>
+          <li><a href="#ayuda" class="sidebar-link" onclick="mostrarAlerta('Guía paso a paso activada para usuarios nuevos.', 'warning'); return false;">Ayuda?</a></li>
+        </ul>
+        <div class="sidebar-footer">
+          <a href="#cerrar" class="sidebar-link logout" onclick="mostrarAlerta('Sesión finalizada de forma segura.', 'error'); return false;">Cerrar sesión</a>
+        </div>
+      </aside>
+
+      <!-- Contenido principal Pantalla 3 -->
+      <main class="main-content">
+        <div id="global-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <!-- Sección Filtrar Clientes + Filtros rápidos + Botón IA -->
+        <section id="ia-filtro" class="panel">
+          <h1 class="page-title">Filtrar Clientes</h1>
+
+          <div class="filter-controls-row">
+            <div class="search-box">
+              <label for="search-clientes" class="sr-only">Buscar cliente</label>
+              <input type="search" id="search-clientes" placeholder="Nombre o RUC del cliente...">
+              <span class="search-icon" aria-hidden="true">&#128269;</span>
+            </div>
+
+            <div class="filter-checks">
+              <label class="check-label"><input type="checkbox" class="client-filter" value="activos" checked> Activos</label>
+              <label class="check-label"><input type="checkbox" class="client-filter" value="frecuentes"> Frecuentes</label>
+            </div>
+
+            <div class="filter-checks">
+              <label class="check-label"><input type="checkbox" class="client-filter" value="verificados" checked> Verificados</label>
+              <label class="check-label"><input type="checkbox" class="client-filter" value="nuevos"> Nuevos</label>
+            </div>
+          </div>
+
+          <div class="ai-trigger-row">
+            <button type="button" id="btn-ia-filtrar" class="btn btn-primary-blue">
+              <span aria-hidden="true">&#9733;</span> IA
+            </button>
+            <span class="ai-badge">Simulación de IA</span>
+          </div>
+
+          <!-- Panel interactivo de simulación IA -->
+          <div id="ia-box-p3" class="ai-result-area">
+            <p class="ai-prompt-text" id="ia-texto-p3">
+              Asistente guiado: Se priorizaron 3 clientes con alta frecuencia de compra y acceso simplificado para seguimiento rápido.
+            </p>
+            <textarea id="ia-editor-p3" class="ai-editor hidden" rows="2" aria-label="Editar filtro sugerido por IA"></textarea>
+            <div class="ai-actions">
+              <button type="button" class="btn btn-success" data-ai-action="accept" data-target="p3">Aceptar</button>
+              <button type="button" class="btn btn-warning" data-ai-action="edit" data-target="p3">Editar</button>
+              <button type="button" class="btn btn-danger" data-ai-action="reject" data-target="p3">Rechazar</button>
+            </div>
+            <p id="ia-status-p3" class="ai-status-msg"></p>
+          </div>
+        </section>
+
+        <!-- Sección Datos + Respaldo "Por seguridad Nube" -->
+        <section id="nube" class="panel">
+          <h2 class="section-title">Datos</h2>
+          <ul class="data-lines">
+            <li>Cartera consolidada: 48 clientes sincronizados sin errores</li>
+            <li>Última copia verificada: Hoy, 08:15 AM</li>
+          </ul>
+          <div class="security-cloud-row">
+            <span class="security-text">Por seguridad</span>
+            <button type="button" id="btn-nube" class="btn btn-primary-blue">Nube</button>
+          </div>
+        </section>
+
+        <!-- Sección Notificación: Empresa 1, Empresa 2, Empresa 3 -->
+        <section id="notificacion" class="panel">
+          <h2 class="section-title">Notificación</h2>
+          <ul class="company-notify-list" id="clientes-lista-p3">
+            <li data-tags="activos verificados">
+              <strong>Empresa 1:</strong> Factura #309 emitida y confirmada por el cliente.
+            </li>
+            <li data-tags="activos frecuentes verificados">
+              <strong>Empresa 2:</strong> Recordatorio de renovación enviado automáticamente.
+            </li>
+            <li data-tags="activos nuevos">
+              <strong>Empresa 3:</strong> Nuevo registro completado con asistencia guiada.
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
